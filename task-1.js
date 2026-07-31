@@ -7,13 +7,15 @@ function longestWord(words) {
     return "Invalid";
   }
 
-  let currentLongesWord = [];
+  let currentLongesWord = words[0];
   for (let word of words) {
     if (typeof word !== "string") {
       return "Invalid";
     }
-    // console.log(word);
+    if (currentLongesWord.length < word.length) {
+      currentLongesWord = word;
+    }
   }
-  return words;
+  return currentLongesWord;
 }
 console.log(longestWord(words));
